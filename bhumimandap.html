@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhumi Mandap & Decor - Billing</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f2f5f3;
+  color: #222;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+header {
+  background: #125b3b;
+  color: white;
+  padding: 18px;
+  text-align: center;
+}
+
+header h2 { margin: 0; font-size: 23px; }
+header p { margin: 5px 0 0; font-size: 13px; }
+
+.container {
+  max-width: 1050px;
+  margin: 20px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px #0000000d;
+}
+
+h3 {
+  color: #12613f;
+  margin-top: 0;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 9px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 5px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 570px;
+}
+
+th, td {
+  border: 1px solid #aaa;
+  padding: 7px;
+  font-size: 13px;
+}
+
+th {
+  background: #8ccf9e;
+  text-align: center;
+}
+
+th:last-child {
+  background: #e53935;
+  color: white;
+}
+
+td input {
+  border: none;
+  padding: 5px;
+  background: transparent;
+  border-radius: 0;
+  text-align: right;
+}
+
+td.item input { text-align: left; }
+td:first-child { text-align: center; }
+
+.total-row {
+  background: #e5e5e5;
+  font-weight: bold;
+}
+
+.table-scroll { overflow-x: auto; }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.summary div {
+  background: #f3f8f4;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.summary strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 18px;
+  color: #125b3b;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  background: #12613f;
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 5px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:hover { opacity: .85; }
+button.red { background: #d32f2f; }
+button.gold { background: #ad7a18; }
+button.grey { background: #555; }
+
+.saved-bill {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.saved-bill button { padding: 7px 10px; }
+
+.signature {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 45px;
+  text-align: center;
+}
+
+.signature div {
+  border-top: 1px solid #555;
+  padding-top: 8px;
+  width: 35%;
+}
+
+@media(max-width:600px) {
+  .form-grid, .summary { grid-template-columns: 1fr; }
+  .container { padding: 9px; }
+  .card { padding: 12px; }
+  header h2 { font-size: 19px; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: white; }
+  header { background: white; color: black; padding: 5px; }
+  .container { margin: 0; max-width: none; padding: 0; }
+  .card { box-shadow: none; padding: 8px 0; margin-bottom: 8px; }
+  .no-print { display: none !important; }
+  input {
+    border: none;
+    padding: 2px;
+    color: black;
+    font-size: 11px;
+  }
+  th, td { padding: 5px; font-size: 11px; }
+  .table-scroll { overflow: visible; }
+  table { min-width: 0; }
+  .summary div { background: white; border: 1px solid #ddd; }
+  .signature { margin-top: 35px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>BHUMI MANDAP & DECOR</h2>
+  <p>भाडे बिल व व्यवस्थापन प्रणाली</p>
+</header>
+
+<div class="container">
+
+<div class="card" style="display: none;">
+  <h3>ग्राहक व बिल माहिती</h3>
+
+  <div class="form-grid">
+    <div>
+      <label>बिल क्रमांक</label>
+      <input id="billNo" readonly>
+    </div>
+    <div>
+      <label>बिल तारीख</label>
+      <input type="date" id="billDate">
+    </div>
+    <div>
+      <label>ग्राहकाचे नाव</label>
+      <input id="customer" placeholder="ग्राहकाचे नाव">
+    </div>
+    <div>
+      <label>मोबाईल नंबर</label>
+      <input id="mobile" type="tel" placeholder="मोबाईल नंबर">
+    </div>
+    <div>
+      <label>पत्ता</label>
+      <input id="address" placeholder="ग्राहकाचा पत्ता">
+    </div>
+    <div>
+      <label>कार्यक्रमाची तारीख</label>
+      <input type="date" id="eventDate">
+    </div>
+    <div>
+      <label>कार्यक्रमाचे ठिकाण</label>
+      <input id="venue" placeholder="कार्यक्रमाचे ठिकाण">
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>वस्तू व भाडे तपशील</h3>
+
+  <div class="table-scroll">
+    <table id="billTable">
+      <thead>
+        <tr>
+          <th>Sr No</th>
+          <th>Item / वस्तू</th>
+          <th>Units</th>
+          <th>Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="items"></tbody>
+      <tfoot>
+        <tr class="total-row">
+          <td colspan="2">एकूण</td>
+          <td id="totalUnits">0</td>
+          <td id="totalPrice">0</td>
+          <td id="grandTotal">₹0</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="buttons no-print">
+    <button onclick="addRow()">+ नवीन वस्तू</button>
+    <button class="red" onclick="removeRow()">शेवटची वस्तू काढा</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3>पेमेंट माहिती</h3>
+
+  <div class="form-grid">
+    <div>
+      <label>सूट (Discount) ₹</label>
+      <input type="number" id="discount" value="0" min="0" oninput="calculate()">
+    </div>
+    <div>
+      <label>आगाऊ रक्कम ₹</label>
+      <input type="number" id="advance" value="0" min="0" oninput="calculate()">
+    </div>
+  </div>
+
+  <div class="summary">
+    <div>एकूण रक्कम<strong id="subtotal">₹0</strong></div>
+    <div>सूट<strong id="discountShow">₹0</strong></div>
+    <div>अंतिम रक्कम<strong id="finalTotal">₹0</strong></div>
+    <div>बाकी रक्कम<strong id="balance">₹0</strong></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>अटी व स्वाक्षरी</h3>
+  <input id="terms" value="सर्व वस्तू व्यवस्थित परत कराव्यात. नुकसान झाल्यास त्याची भरपाई ग्राहकाने करावी.">
+  <div class="signature">
+    <div>ग्राहकाची सही</div>
+    <div>अधिकृत सही</div>
+  </div>
+</div>
+
+<div class="buttons no-print">
+  <button onclick="saveBill()">बिल सेव्ह करा</button>
+  <button class="gold" onclick="window.print()">PDF / प्रिंट काढा</button>
+  <button class="grey" onclick="newBill()">नवीन बिल</button>
+</div>
+
+<div class="card no-print">
+  <h3>जुनी बिले</h3>
+  <input id="search" placeholder="बिल क्रमांक किंवा ग्राहकाचे नाव शोधा..." oninput="showBills()">
+  <div id="savedBills"></div>
+</div>
+
+</div>
+
+<script>
+const defaultItems = [
+"सिलिंग",
+"स्टेज",
+"स्टेज Flower ",
+"गेट",
+"गेट Flower ",
+"पडदा",
+"कपडा",
+"साउंड सिस्टम",
+"जनरेटर",
+"लाईट",
+"खुर्च्या",
+"चटई",
+"गादी भाडे"
+];
+
+let bills = JSON.parse(localStorage.getItem("bhumiBills") || "[]");
+
+function money(n) {
+  return "₹" + Number(n || 0).toLocaleString("en-IN", {
+    maximumFractionDigits: 2
+  });
+}
+
+function nextBillNo() {
+  const last = Number(localStorage.getItem("bhumiCounter") || 0) + 1;
+  return "BM-" + String(last).padStart(4, "0");
+}
+
+function addRow(name="", units=0, price=0) {
+  const tbody = document.getElementById("items");
+  const tr = document.createElement("tr");
+  const index = tbody.children.length + 1;
+
+  tr.innerHTML = `
+    <td>${index}</td>
+    <td class="item"><input class="itemName" value="${escapeAttr(name)}"></td>
+    <td><input class="units" type="number" min="0" value="${units}"></td>
+    <td><input class="price" type="number" min="0" value="${price}"></td>
+    <td class="lineTotal">₹0</td>
+  `;
+
+  tbody.appendChild(tr);
+
+  tr.querySelectorAll("input").forEach(input => {
+    input.addEventListener("input", calculate);
+  });
+
+  calculate();
+}
+
+function escapeAttr(value) {
+  return String(value).replace(/&/g,"&amp;")
+    .replace(/"/g,"&quot;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;");
+}
+
+function removeRow() {
+  const tbody = document.getElementById("items");
+  if (tbody.children.length > 1) {
+    tbody.lastElementChild.remove();
+    calculate();
+  }
+}
+
+function calculate() {
+  let unitsTotal = 0;
+  let priceTotal = 0;
+  let total = 0;
+
+  document.querySelectorAll("#items tr").forEach(row => {
+    const units = Math.max(0, Number(row.querySelector(".units").value) || 0);
+    const price = Math.max(0, Number(row.querySelector(".price").value) || 0);
+    const line = units * price;
+
+    unitsTotal += units;
+    priceTotal += price;
+    total += line;
+
+    row.querySelector(".lineTotal").textContent = money(line);
+  });
+
+  const discount = Math.max(0, Number(document.getElementById("discount").value) || 0);
+  const advance = Math.max(0, Number(document.getElementById("advance").value) || 0);
+  const final = Math.max(0, total - discount);
+  const balance = final - advance;
+
+  document.getElementById("totalUnits").textContent = unitsTotal;
+  document.getElementById("totalPrice").textContent = money(priceTotal);
+  document.getElementById("grandTotal").textContent = money(total);
+
+  document.getElementById("subtotal").textContent = money(total);
+  document.getElementById("discountShow").textContent = money(discount);
+  document.getElementById("finalTotal").textContent = money(final);
+  document.getElementById("balance").textContent = money(balance);
+}
+
+function getBillData() {
+  calculate();
+
+  return {
+    billNo: document.getElementById("billNo").value,
+    billDate: document.getElementById("billDate").value,
+    customer: document.getElementById("customer").value,
+    mobile: document.getElementById("mobile").value,
+    address: document.getElementById("address").value,
+    eventDate: document.getElementById("eventDate").value,
+    venue: document.getElementById("venue").value,
+    items: [...document.querySelectorAll("#items tr")].map(row => ({
+      name: row.querySelector(".itemName").value,
+      units: Number(row.querySelector(".units").value) || 0,
+      price: Number(row.querySelector(".price").value) || 0
+    })),
+    discount: Number(document.getElementById("discount").value) || 0,
+    advance: Number(document.getElementById("advance").value) || 0,
+    terms: document.getElementById("terms").value,
+    savedAt: new Date().toISOString()
+  };
+}
+
+function saveBill() {
+  const data = getBillData();
+
+  if (!data.customer.trim()) {
+    alert("कृपया ग्राहकाचे नाव भरा.");
+    return;
+  }
+
+  const existing = bills.findIndex(b => b.billNo === data.billNo);
+
+  if (existing >= 0) bills[existing] = data;
+  else {
+    bills.push(data);
+    localStorage.setItem("bhumiCounter", String(
+      Math.max(Number(localStorage.getItem("bhumiCounter") || 0),
+      Number(data.billNo.replace("BM-", "")))
+    ));
+  }
+
+  localStorage.setItem("bhumiBills", JSON.stringify(bills));
+  showBills();
+  alert("बिल यशस्वीरित्या सेव्ह झाले!");
+}
+
+function showBills() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const container = document.getElementById("savedBills");
+  container.innerHTML = "";
+
+  bills.filter(b =>
+    (b.customer + b.billNo + b.mobile).toLowerCase().includes(search)
+  ).slice().reverse().forEach(b => {
+    const total = b.items.reduce((s, i) => s + i.units * i.price, 0);
+    const div = document.createElement("div");
+    div.className = "saved-bill";
+
+    const info = document.createElement("span");
+    info.textContent = b.billNo + " | " + b.customer + " | " + money(total);
+
+    const actions = document.createElement("span");
+
+    const edit = document.createElement("button");
+    edit.textContent = "पहा / Edit";
+    edit.onclick = () => loadBill(b.billNo);
+
+    const del = document.createElement("button");
+    del.textContent = "हटवा";
+    del.className = "red";
+    del.onclick = () => {
+      if (confirm("हे बिल हटवायचे आहे का?")) {
+        bills = bills.filter(x => x.billNo !== b.billNo);
+        localStorage.setItem("bhumiBills", JSON.stringify(bills));
+        showBills();
+      }
+    };
+
+    actions.append(edit, del);
+    div.append(info, actions);
+    container.appendChild(div);
+  });
+}
+
+function loadBill(number) {
+  const b = bills.find(x => x.billNo === number);
+  if (!b) return;
+
+  document.getElementById("billNo").value = b.billNo;
+  document.getElementById("billDate").value = b.billDate;
+  document.getElementById("customer").value = b.customer;
+  document.getElementById("mobile").value = b.mobile;
+  document.getElementById("address").value = b.address;
+  document.getElementById("eventDate").value = b.eventDate;
+  document.getElementById("venue").value = b.venue;
+  document.getElementById("discount").value = b.discount;
+  document.getElementById("advance").value = b.advance;
+  document.getElementById("terms").value = b.terms || "";
+
+  document.getElementById("items").innerHTML = "";
+  b.items.forEach(i => addRow(i.name, i.units, i.price));
+  calculate();
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function newBill() {
+  document.getElementById("billNo").value = nextBillNo();
+  document.getElementById("billDate").value =
+    new Date().toLocaleDateString("en-CA");
+  document.getElementById("customer").value = "";
+  document.getElementById("mobile").value = "";
+  document.getElementById("address").value = "";
+  document.getElementById("eventDate").value = "";
+  document.getElementById("venue").value = "";
+  document.getElementById("discount").value = 0;
+  document.getElementById("advance").value = 0;
+  document.getElementById("items").innerHTML = "";
+
+  defaultItems.forEach(name => addRow(name));
+  while (document.querySelectorAll("#items tr").length < 20) addRow();
+  calculate();
+}
+
+newBill();
+showBills();
+</script>
+
+</body>
+</html>
