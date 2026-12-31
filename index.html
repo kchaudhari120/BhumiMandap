@@ -74,7 +74,19 @@ input {
 table {
   border-collapse: collapse;
   width: 100%;
-  min-width: 570px;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+/* Keep all five billing columns visible, including on narrow phones. */
+#billTable th:nth-child(1), #billTable td:nth-child(1) { width: 9%; }
+#billTable th:nth-child(2), #billTable td:nth-child(2) { width: 35%; }
+#billTable th:nth-child(3), #billTable td:nth-child(3) { width: 13%; }
+#billTable th:nth-child(4), #billTable td:nth-child(4) { width: 17%; }
+#billTable th:nth-child(5), #billTable td:nth-child(5) { width: 26%; }
+
+#billTable th, #billTable td {
+  overflow-wrap: anywhere;
 }
 
 th, td {
@@ -179,9 +191,26 @@ button.grey { background: #555; }
 
 @media(max-width:600px) {
   .form-grid, .summary { grid-template-columns: 1fr; }
-  .container { padding: 9px; }
-  .card { padding: 12px; }
+  .container { padding: 7px; }
+  .card { padding: 9px; }
   header h2 { font-size: 19px; }
+
+  #billTable th, #billTable td {
+    padding: 4px 2px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  #billTable td input {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 1px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  #billTable td.item input { text-align: left; }
+  .table-scroll { overflow-x: hidden; }
 }
 
 @media print {
